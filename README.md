@@ -67,13 +67,12 @@ Use `fx_rates` for the invoice's currency and invoice month. Explain how you han
 
 | File Name | What one row is | Columns |
 |---|---|---|
-| `ap_invoices_sap` | One SAP invoice (1,855 rows) | `BUKRS`, `BELNR`, `GJAHR`, `BLART`, `LIFNR`, `XBLNR`, `BLDAT`, `BUDAT`, `NETDT`, `WAERS`, `WRBTR`, `EBELN` |
-| `ap_invoices_oracle` | One Oracle invoice (1,168 rows) | `LEDGER_ENTITY`, `INVOICE_ID`, `SUPPLIER_NUM`, `INVOICE_NUM`, `INVOICE_DATE`, `GL_DATE`, `DUE_DATE`, `INVOICE_CURRENCY_CODE`, `INVOICE_AMOUNT`, `INVOICE_TYPE`, `PO_NUMBER` |
-| `ap_payments` | One payment line (2,585 rows) | `payment_id`, `source_erp`, `company_code`, `invoice_ref`, `vendor_id`, `payment_date`, `amount_paid`, `currency`, `payment_method` |
-| `vendor_master` | One vendor (162 rows) | `vendor_id`, `vendor_name`, `country`, `vendor_category`, `payment_terms`, `vendor_status`, `created_on` |
-| `company_codes` | One legal entity (10 rows) | `company_code`, `entity_name`, `country`, `local_currency`, `segment`, `region`, `source_erp` |
-| `fx_rates` | One currency/month rate (72 rows) | `rate_month`, `from_currency`, `to_currency`, `avg_rate` |
-| `data_dictionary` | One column definition (50 rows) | `tab`, `column`, `what_it_means`, `format_or_example` |
+| ap_invoices_sap | One SAP invoice (1,855 rows) | BUKRS, BELNR, GJAHR, BLART, LIFNR, XBLNR, BLDAT, BUDAT, NETDT, WAERS, WRBTR, EBELN |
+| ap_invoices_oracle | One Oracle invoice (1,168 rows) | LEDGER_ENTITY, INVOICE_ID, SUPPLIER_NUM, INVOICE_NUM, INVOICE_DATE, GL_DATE, DUE_DATE, INVOICE_CURRENCY_CODE, INVOICE_AMOUNT, INVOICE_TYPE, PO_NUMBER |
+| ap_payments | One payment line (2,585 rows) | payment_id, source_erp, company_code, invoice_ref, vendor_id, payment_date, amount_paid, currency, payment_method |
+| vendor_master | One vendor (162 rows) | vendor_id, vendor_name, country, vendor_category, payment_terms, vendor_status, created_on |
+| company_codes | One legal entity (10 rows) | company_code, entity_name, country, local_currency, segment, region, source_erp |
+| fx_rates | One currency/month rate (72 rows) | rate_month, from_currency, to_currency, avg_rate |
 
 ### Getting started
 
