@@ -76,7 +76,7 @@ Use `fx_rates` for the invoice's currency and invoice month. Explain how you han
 
 ### Getting started
 
-- The source data is provided in the case-study Excel workbook; its tabs correspond to the data files listed above.
+- The source data files are in the `input_data/` folder.
 - `Data_Dictionary_Case_A.xlsx` explains the columns and provides examples.
 - Use `submission_yourname_case_a/` as the sample submission format. It includes `Case_A_Results.xlsx` and a `code/` folder.
 - You can fork this repository or download the files and folders you need. Make sure your working copy includes the source data, data dictionary, and sample submission folder.
@@ -100,7 +100,7 @@ Use `fx_rates` for the invoice's currency and invoice month. Explain how you han
 
 1. Download the `submission_yourname_case_a` folder and use it as your template. Replace `yourname` with your name.
 2. Complete `Case_A_Results.xlsx`, including the `Submission` and `AI Declaration` tab, and put your code in the `code/` folder.
-3. Zip the completed folder as `YourName_CaseB.zip`.
+3. Zip the completed folder as `YourName_CaseA.zip`.
 4. Email the ZIP as instructed.
 
 **Time allowed:** 72 hours. **Expected effort:** 6-8 hours.
