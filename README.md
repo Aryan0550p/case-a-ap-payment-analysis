@@ -103,8 +103,6 @@ Use `fx_rates` for the invoice's currency and invoice month. Explain how you han
 3. Zip the completed folder as `YourName_CaseA.zip`.
 4. Email the ZIP as instructed.
 
-**Time allowed:** 72 hours. **Expected effort:** 6-8 hours.
-
 ## 9. Using AI tools (you must tell us)
 
 You may use AI tools such as ChatGPT, Claude, Copilot or Gemini. We use them at work too. Using AI will not cost you marks; not disclosing it will.
