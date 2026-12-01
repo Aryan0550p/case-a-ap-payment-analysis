@@ -1,0 +1,100 @@
+# Case A: AP Payment Analysis - Pipeline Configuration
+# Every business rule and data-repair policy is externalized here so rules
+# can be toggled or modified cleanly via YAML or CLI overrides.
+
+metadata:
+  candidate_name: "Aryan Desai"
+  submission_date: "2026-12-01"
+  case_id: "Case A"
+  extract_date: "2026-06-30"
+  kpi_start_month: "2026-01"
+  kpi_end_month: "2026-06"
+
+tolerances:
+  payment_full_tol: 0.01
+  decimal_shift_factor: 1000.0
+  decimal_shift_tol: 0.01
+  early_discount_days: 10
+  early_discount_rate: 0.02
+
+rules:
+  deduplicate_extract_rows: true
+  repair_company_codes: true
+  repair_currencies: true
+  repair_credit_signs: true
+  repair_1000x_shift: true
+  repair_payment_year_2062: true
+  repair_orphan_payment_refs: true
+  repair_missing_due_dates: true
+  repair_due_before_inv: true
+  impute_missing_vendor_terms: true
+  recover_unmapped_suppliers_from_payments: true
+  fx_inr_inversion_repair: true
+  fx_eur_2026_03_strategy: "mean"          # options: mean | min | max | first | last
+  fx_brl_2026_05_strategy: "linear_interp" # options: linear_interp | ffill | bfill
+  exclude_duplicate_invoices_from_kpi: true
+  include_credits_in_kpi: false
+
+duplicate_detection:
+  fuzzy_alnum_threshold: 85
+  fuzzy_digits_threshold: 85
+  fuzzy_max_days_apart: 30
+  fuzzy_amount_rel_tol: 0.02
+
+expected_source_schemas:
+  ap_invoices_sap:
+    - BUKRS
+    - BELNR
+    - GJAHR
+    - BLART
+    - LIFNR
+    - XBLNR
+    - BLDAT
+    - BUDAT
+    - NETDT
+    - WAERS
+    - WRBTR
+    - EBELN
+  ap_invoices_oracle:
+    - LEDGER_ENTITY
+    - INVOICE_ID
+    - SUPPLIER_NUM
+    - INVOICE_NUM
+    - INVOICE_DATE
+    - GL_DATE
+    - DUE_DATE
+    - INVOICE_CURRENCY_CODE
+    - INVOICE_AMOUNT
+    - INVOICE_TYPE
+    - PO_NUMBER
+  ap_payments:
+    - payment_id
+    - source_erp
+    - company_code
+    - invoice_ref
+    - vendor_id
+    - payment_date
+    - amount_paid
+    - currency
+    - payment_method
+  vendor_master:
+    - vendor_id
+    - vendor_name
+    - country
+    - vendor_category
+    - payment_terms
+    - vendor_status
+    - created_on
+  company_codes:
+    - company_code
+    - entity_name
+    - country
+    - local_currency
+    - segment
+    - region
+    - source_erp
+  fx_rates:
+    - rate_month
+    - from_currency
+    - to_currency
+    - avg_rate

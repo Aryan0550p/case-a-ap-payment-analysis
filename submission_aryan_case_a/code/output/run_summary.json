@@ -1,0 +1,50 @@
+{
+  "overall_summary": {
+    "all_on_time_pct": 79.68,
+    "all_usd_on_time_pct": 78.6,
+    "all_total_invoices": 2185,
+    "all_total_usd": 38550351.42,
+    "ex_vehicle_on_time_pct": 81.42,
+    "ex_vehicle_lift_pp": 1.74,
+    "vehicle_on_time_pct": 70.83,
+    "vehicle_usd_on_time_pct": 64.06,
+    "vehicle_share_count_pct": 16.5,
+    "vehicle_share_usd_pct": 18.2
+  },
+  "duplicate_summary": {
+    "duplicate_count": 18,
+    "total_exposure_usd": 239219.67,
+    "already_paid_count": 3,
+    "already_paid_usd": 43363.87,
+    "open_avoidable_count": 15,
+    "open_avoidable_usd": 195855.8,
+    "negative_control_cross_vendor_rows": 4,
+    "fuzzy_near_miss_unmatched": 0
+  },
+  "controls_summary": {
+    "blocked_vendor_count": 10,
+    "blocked_invoices_total": 160,
+    "blocked_invoices_sap": 106,
+    "blocked_invoices_oracle": 54,
+    "blocked_paid_invoices": 123,
+    "blocked_payment_lines": 139,
+    "blocked_paid_usd": 1710263.14,
+    "blocked_invoiced_usd": 2163058.87,
+    "discount_2_10_total_invoices": 232,
+    "discount_2_10_paid_invoices": 212,
+    "discount_2_10_captured": 0,
+    "discount_2_10_missed_settled": 212,
+    "discount_2_10_missed_settled_usd": 77912.02,
+    "discount_2_10_open_usd": 5523.93,
+    "discount_2_10_total_usd": 83435.95,
+    "rail_mismatch_lines": 718,
+    "rail_mismatch_pct": 27.9
+  },
+  "oracle_match_bridge": {
+    "raw_oracle_rows": 1168,
+    "raw_oracle_matched": 0,
+    "unique_oracle_rows": 1158,
+    "zfill_oracle_matched_before_pay_recovery": 1152,
+    "clean_oracle_matched_after_pay_recovery": 1157
+  }
+}

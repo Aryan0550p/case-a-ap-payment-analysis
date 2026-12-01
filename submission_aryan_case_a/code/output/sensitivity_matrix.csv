@@ -1,0 +1,9 @@
+scenario,company_on_time_pct,company_usd_on_time_pct,vehicle_on_time_pct,vehicle_june_on_time_pct,vehicle_usd_on_time_pct,duplicate_count,duplicate_exposure_usd,double_paid_count,decision_holds
+Baseline (Recommended Clean Rules),79.68,78.6,70.83,79.03,64.06,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant A: Keep 1000x Decimal-Shifted Amounts Raw,79.54,52.38,70.56,79.03,34.72,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant B: Include 18 Duplicate Copies in KPI,79.34,78.29,70.25,79.03,63.63,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant C: Keep Due Date < Invoice Date Raw (6 rows),79.62,78.54,70.83,79.03,64.06,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant D: FX EUR 2026-03 = Min (1.070357),79.68,78.6,70.83,79.03,64.06,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant E: FX EUR 2026-03 = Max (1.086412),79.68,78.6,70.83,79.03,64.06,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant F: FX BRL 2026-05 = Carry-Forward (0.188053),79.68,78.6,70.83,79.03,64.05,18,239219.67,3,YES (No-Go / Modified Plan)
+Variant G: Include Credit Memos in KPI Denominator,76.53,79.24,67.82,76.56,64.74,18,239219.67,3,YES (No-Go / Modified Plan)

@@ -1,0 +1,7 @@
+source_table,target_table,grain,rows_in,rows_imputed,rows_loaded,rows_deduped,rows_quarantined,reconciled_ok
+ap_invoices_sap,fact_invoices (SAP),1 unique SAP invoice (BELNR),1855,0,1830,25,0,True
+ap_invoices_oracle,fact_invoices (ORACLE),1 unique Oracle invoice (INVOICE_ID),1168,0,1158,10,0,True
+ap_payments,fact_payments,1 unique payment line (payment_id),2585,0,2570,15,0,True
+vendor_master,dim_vendor,1 supplier master record (vendor_id),162,0,162,0,0,True
+company_codes,dim_company,1 legal entity (company_code),10,0,10,0,0,True
+fx_rates,dim_fx_rate,"1 currency-month rate (rate_month, from_currency)",72,1,72,1,0,True
