@@ -930,21 +930,48 @@ def _populate_ai_declaration(ws) -> None:
     """Populate `AI Declaration` tab preserving exact template prompts in rows 3..11."""
     ws.views.sheetView[0].showGridLines = True
     entries = {
-        3: "Google Antigravity AI Assistant (Gemini 4) used inside local IDE for forensic profiling, modular pipeline structuring, SQL parity scripting, and openpyxl workbook formatting.",
-        4: "1) Exploratory profiling of raw CSVs to inventory edge cases; 2) Designing Medallion Python + SQLite architecture; 3) Drafting unit/reconciliation pytest checks and HTML/Excel visualization code.",
-        5: (
-            "1) 'Profile all 6 CSVs strictly as strings to detect date ambiguity, currency errors, duplicate keys, and payment orphan references before writing cleaning code.'\n"
-            "2) 'Verify whether Oracle slash dates are MM/DD/YYYY or DD/MM/YYYY by cross-checking GL_DATE lag and DUE_DATE minus vendor payment_terms.'\n"
-            "3) 'Build an idempotent Python + SQLite pipeline with standalone SQL parity assertions and an automated openpyxl workbook builder.'"
+        3: (
+            "Antigravity AI coding assistant (Gemini) inside local IDE for exploratory data profiling, "
+            "Medallion Python/SQLite pipeline architecture, SQL parity scripting, openpyxl/Plotly generation, and pytest scaffolding."
         ),
-        6: "Verified every AI-generated metric via: (a) independent SQLite SQL scripts (02_kpi_on_time.sql & 03_duplicate_detection.sql) asserting 0.00% discrepancy vs Python, (b) Bronze-to-Gold row conservation assertions, (c) pytest unit/integration tests, and (d) spot-checking raw CSV lines.",
-        7: "Accelerated forensic anomaly discovery across 5,608 raw transaction lines and enabled building a parameterized YAML/CLI architecture with sensitivity testing across 8 rule variants in a fraction of manual time.",
-        8: "Fast multi-table cross-checking (matching orphan 980xxx payment refs, detecting the four 1000x decimal-shift invoices via payment ratios, and generating clean Excel formula references).",
-        9: "Initial automated scripts hit edge cases such as string-sorting comparison traps ('88xxxx' > '5100001818' lexicographically), missing imputed rows in initial FX reconciliation math, and naive normalization assumptions before domain checks.",
-        10: "Corrected two critical AI shortcuts: (1) Rejected naive .strip().upper() on SAP BUKRS 'us01 ' -> 'US01' after proving via contiguous BELNR block (5100001557-1817) and WAERS='EUR' that record 5100001692 belongs to DE01 (eMobility), not US01; (2) Rejected dropping SAP 5100000484 for missing vendor payment_terms, instead proving vendor 0000100112 uses 30-day terms on 18/18 other SAP invoices.",
+        4: (
+            "1) Raw CSV forensic profiling to catalog all data-quality defects; "
+            "2) Designing the YAML-driven Bronze/Silver/Gold ETL + 3-tier RapidFuzz duplicate detector; "
+            "3) Writing standalone SQL verification scripts (sql/*.sql), pytest suite, Case_A_Results.xlsx exporter, and HTML dashboard."
+        ),
+        5: (
+            "1) 'read this repo and clone it and then research about the problem statement and help me get to know codebase and structure of each file'\n"
+            "2) 'Profile all 6 raw CSVs strictly as strings to check whether Oracle slash dates are MM/DD/YYYY or DD/MM/YYYY against GL_DATE & DUE_DATE, and verify orphan 9-prefixed payment refs and 1000x outliers.'\n"
+            "3) 'Build an idempotent Python + SQLite pipeline with standalone SQL parity assertions, full reconciliation logging, and automated Case_A_Results.xlsx generation.'"
+        ),
+        6: (
+            "Verified via three independent checks: "
+            "(1) Row counts: asserted 0 variance across all 6 source tables (1,855 SAP -> 1,830 + 25 extract dups; 1,168 Oracle -> 1,158 + 10 extract dups; 2,585 Payments -> 2,570 + 15 extract dups; 72 FX + 1 imputed - 1 dedup = 72); "
+            "(2) Totals: verified 0.00% Python-vs-SQL parity via 02_kpi_on_time.sql & 03_duplicate_detection.sql ($239,219.67 dup exposure = $43,363.87 double-paid + $195,855.80 open) plus 8/8 pytest assertions; "
+            "(3) Spot checks: manually verified raw CSV lines for 5100001692 ('us01 '), 880805 ('03/10/2026'), 880117 (1000x shift), PY0001784 ('980511'), and 5100000484 (vendor 0000100112 terms)."
+        ),
+        7: (
+            "Compressed multi-table forensic discovery across 5,608 raw transaction rows and enabled shipping a fully parameterized, "
+            "SQL-verified Medallion pipeline with 8-scenario sensitivity testing, live CLI rule toggles (--raw-1000x, --include-credits), and audit-grade Excel/HTML reporting."
+        ),
+        8: (
+            "Rapid multi-file pattern correlation: validating all 15 Oracle MM/DD/YYYY dates against GL_DATE/payment_terms, "
+            "linking all 5 leading-9 orphan payment refs via exact company/vendor/currency/amount matches, catching the 4 1000x decimal-shift errors ($50.28M phantom spend), and structuring cross-sheet Excel formulas."
+        ),
+        9: (
+            "1) Initial exploratory code compared ERP IDs as strings ('88xxxx' > '5100001818' lexicographically), pulling unrelated Oracle IDs until fixed to explicit numeric ranges; "
+            "2) Initial FX reconciliation missed counting the 1 imputed BRL 2026-05 row, triggering a -1 variance in our SQL gate until rows_imputed was modeled explicitly; "
+            "3) An early unit test failed by 1e-6 due to IEEE-754 banker's rounding (0.190364 vs 0.190365), and an unlinked MX01 SEPA % string (64.6% vs post-repair 66.7%) had to be replaced with a live metric lookup."
+        ),
+        10: (
+            "Overrode three risky shortcuts through manual domain inspection: "
+            "(1) Rejected naive .strip().upper() on SAP BUKRS 'us01 ' -> 'US01' (which would misassign €171,495.32 to Electrical Americas), proving via contiguous BELNR sequence (5100001557-1817) and WAERS='EUR' that 5100001692 belongs to DE01 (eMobility); "
+            "(2) Rejected silently excluding SAP 5100000484 when both NETDT and vendor_master.payment_terms were blank, proving vendor 0000100112 uses 30-day terms across 18/18 other SAP invoices; "
+            "(3) Replaced static summary metrics with dynamic cross-sheet Excel formulas and an 8-scenario sensitivity suite."
+        ),
         11: "Yes",
     }
-    row_heights = {3: 54, 4: 54, 5: 76, 6: 64, 7: 54, 8: 50, 9: 54, 10: 84, 11: 28}
+    row_heights = {3: 54, 4: 64, 5: 92, 6: 108, 7: 64, 8: 68, 9: 96, 10: 112, 11: 28}
     for r_i, val in entries.items():
         c = ws.cell(r_i, 4, val)
         _style_cell(c, font=FONT_BODY, fill=FILL_YELLOW, align=Alignment(horizontal="left", vertical="top", wrap_text=True))
